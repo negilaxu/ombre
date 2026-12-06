@@ -1,4 +1,7 @@
 from art import Artwork
+from blocks import BlocksArtwork
+from circles import CirclesArtwork
+from lines import LinesArtwork
 import os
 
 print('Generating Images')
@@ -6,9 +9,25 @@ print('Generating Images')
 os.makedirs('test', exist_ok=True)
 
 for i in range(1, 11):
-  filepath = os.path.join('test', f'test-{i}.png')
+  filepath = os.path.join('test', f'grad-{i}.png')
 
-  grain = i * 0.1
+  art = Artwork()
+  art.save_to_file(filepath)
 
-  art = Artwork(grain_level=grain)
+for i in range(1, 11):
+  filepath = os.path.join('test', f'blocks-{i}.png')
+
+  art = BlocksArtwork()
+  art.save_to_file(filepath)
+
+for i in range(1, 11):
+  filepath = os.path.join('test', f'circles-{i}.png')
+
+  art = CirclesArtwork()
+  art.save_to_file(filepath)
+
+for i in range(1, 11):
+  filepath = os.path.join('test', f'lines-{i}.png')
+
+  art = LinesArtwork()
   art.save_to_file(filepath)
