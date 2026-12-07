@@ -1,11 +1,11 @@
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 from noise import pnoise2
 import os
 import random
 import colorsys
 
 class Artwork:
-  def __init__(self, size=(500, 500), grain_level=0, noise_level=1.5, noise_shift=2.0):
+  def __init__(self, size=(500, 500), grain_level=0, noise_level=1.5, noise_shift=2.0, debug=False):
     self.img = Image.new('RGBA', size)
     self.palette = (
       self.create_random_color(),
@@ -17,7 +17,11 @@ class Artwork:
     self.noise_shift = noise_shift
     self.noise_base = random.randint(0, 999)
     self.grain_level = grain_level
+    self.debug = debug
+
     self.generate()
+    if self.debug:
+      self.add_debug()
 
   def get_random_points(self):
     points = []
@@ -91,6 +95,30 @@ class Artwork:
     b = int(b * 255)
 
     return (r, g, b, 255)
+
+  def add_debug(self):
+    drawer = ImageDraw.Draw(self.img)
+
+    (tl, tr, bl, br) = self.palette
+    drawer.rectangle([16, 16, 24, 24], fill=tl)
+    drawer.rectangle([32, 16, 40, 24], fill=tr)
+    drawer.rectangle([48, 16, 56, 24], fill=bl)
+    drawer.rectangle([64, 16, 72, 24], fill=br)
+
+    messages = [
+      'Generated art',
+      f'Grain level: {self.grain_level}',
+      f'Noise level: {self.noise_level}',
+      f'Noise shift: {self.noise_shift}'
+    ]
+    font = ImageFont.truetype('ibm-plex-mono.ttf', 16)
+    drawer.multiline_text(
+      (16, 32),
+      '\n'.join(messages),
+      font=font,
+      fill=(0, 0, 0, 255)
+    )
+
 
   def save_to_file(self, filepath):
     self.img.save(filepath)
