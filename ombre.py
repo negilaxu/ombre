@@ -6,7 +6,7 @@ import os
 
 print('Generating Images')
 
-os.makedirs('test', exist_ok=True)
+os.makedirs('generated_art', exist_ok=True)
 
 for i in range(1, 11):
   filepath = os.path.join('generated_art', f'grad-{i}.png')
