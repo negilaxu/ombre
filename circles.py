@@ -19,8 +19,8 @@ class CirclesArtwork(Artwork):
 
 if __name__ == '__main__':
   print("Generating an artwork from circles.py")
-  os.makedirs('test', exist_ok=True)
-  filepath = os.path.join('test', 'circles.png')
+  os.makedirs('generated_art', exist_ok=True)
+  filepath = os.path.join('generated_art', 'circles.png')
 
   art = CirclesArtwork()
   art.save_to_file(filepath)

@@ -20,8 +20,8 @@ class BlocksArtwork(Artwork):
 
 if __name__ == '__main__':
   print("Generating an artwork from blocks.py")
-  os.makedirs('test', exist_ok=True)
-  filepath = os.path.join('test', 'blocks.png')
+  os.makedirs('generated_art', exist_ok=True)
+  filepath = os.path.join('generated_art', 'blocks.png')
 
   art = BlocksArtwork()
   art.save_to_file(filepath)

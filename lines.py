@@ -24,8 +24,8 @@ class LinesArtwork(Artwork):
 
 if __name__ == '__main__':
   print("Generating an artwork from lines.py")
-  os.makedirs('test', exist_ok=True)
-  filepath = os.path.join('test', 'lines.png')
+  os.makedirs('generated_art', exist_ok=True)
+  filepath = os.path.join('generated_art', 'lines.png')
 
   art = LinesArtwork()
   art.save_to_file(filepath)

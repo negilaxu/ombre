@@ -9,25 +9,25 @@ print('Generating Images')
 os.makedirs('test', exist_ok=True)
 
 for i in range(1, 11):
-  filepath = os.path.join('test', f'grad-{i}.png')
+  filepath = os.path.join('generated_art', f'grad-{i}.png')
 
   art = Artwork()
   art.save_to_file(filepath)
 
 for i in range(1, 11):
-  filepath = os.path.join('test', f'blocks-{i}.png')
+  filepath = os.path.join('generated_art', f'blocks-{i}.png')
 
   art = BlocksArtwork()
   art.save_to_file(filepath)
 
 for i in range(1, 11):
-  filepath = os.path.join('test', f'circles-{i}.png')
+  filepath = os.path.join('generated_art', f'circles-{i}.png')
 
   art = CirclesArtwork()
   art.save_to_file(filepath)
 
 for i in range(1, 11):
-  filepath = os.path.join('test', f'lines-{i}.png')
+  filepath = os.path.join('generated_art', f'lines-{i}.png')
 
   art = LinesArtwork()
   art.save_to_file(filepath)
