@@ -5,7 +5,7 @@ import random
 import colorsys
 
 class Artwork:
-  def __init__(self, size=(500, 500), grain_level=0, noise_level=1.5, noise_shift=2.0, debug=False):
+  def __init__(self, size=(500, 500), grain_level=0.5, noise_level=2.0, noise_shift=2.0, debug=False):
     self.img = Image.new('RGBA', size)
     self.palette = (
       self.create_random_color(),
